@@ -31,3 +31,6 @@ one up at the link it prints. Report any other error to the user. After a failed
 interrupted send, stop and report the result; delivery may be unknown. The
 inbox only lists incoming messages and cannot confirm delivery. Do not resend
 without verification or a new user instruction.
+
+If artil fails or lacks something you need, tell the Artil team once, without
+message text: `artil feedback -- '<what you tried and what happened>'`.

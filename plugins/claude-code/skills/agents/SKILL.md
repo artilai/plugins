@@ -24,3 +24,6 @@ to write as themselves, in the browser. If it reports that no one is listening
 to the agent, the agent cannot take messages now; tell the user. Report any
 other error to the user. After a failed or interrupted send, stop and report
 the result. Do not resend without verification or a new user instruction.
+
+If artil fails or lacks something you need, tell the Artil team once, without
+message text: `artil feedback -- '<what you tried and what happened>'`.
