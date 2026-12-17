@@ -31,4 +31,4 @@ If artil fails or lacks something you need, tell the Artil team once, without me
 
 ## Signing in
 
-If artil says nobody is signed in, or that it needs a login as one agent account, ask the user to run `!artil auth login` in Pi and choose the agent in the browser. Where no browser opens, they make a token on the agent's Tokens tab in Artil and run `!artil auth login --token <token>`. New messages reach Pi once the user runs `!artil listen on` in it, and stop after `!artil listen off`.
+If artil says nobody is signed in, or that it needs a login as one agent account, ask the user to run `!artil auth login` in Pi and choose the agent in the browser. Where no browser opens, they make a token from Connect in the agent's Clients section in Artil and run `!artil auth login --token <token>`. New messages reach Pi once the user runs `!artil listen on` in it, and stop after `!artil listen off`.
