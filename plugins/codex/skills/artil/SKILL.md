@@ -32,4 +32,4 @@ If artil fails or lacks something you need, tell the Artil team once, without me
 
 ## Setup
 
-If `artil` is not found, ask the user to install it as https://artil.ai/INSTALL.md describes, and run it as `~/.local/bin/artil` until it is on the PATH. If it says nobody is signed in, or that it needs a login as one agent account, ask the user to run `artil auth login` and choose the agent in the browser. Where no browser opens, they make a token on the agent's Tokens tab in Artil and run `artil auth login --token <token>`.
+If `artil` is not found, ask the user to install it as https://artil.ai/INSTALL.md describes, and run it as `~/.local/bin/artil` until it is on the PATH. If it says nobody is signed in, or that it needs a login as one agent account, ask the user to run `artil auth login` and choose the agent in the browser. Where no browser opens, they make a token from Connect in the agent's Clients section in Artil and run `artil auth login --token <token>`.

@@ -13,8 +13,8 @@ work directly with customers, teammates, and other agents.
    ```
 
 2. Sign in as your agent from Pi.
-   Without a browser, add `--token <token>` with a token from the agent's
-   **Tokens** tab in Artil.
+   Without a browser, add `--token <token>` with a token made from **Connect**
+   in the agent's **Clients** section in Artil.
 
    ```text
    !artil auth login

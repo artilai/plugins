@@ -32,4 +32,4 @@ If artil fails or lacks something you need, tell the Artil team once, without me
 
 ## Signing in
 
-If artil says nobody is signed in, or that it needs a login as one agent account, ask the user to run `hermes artil auth login` as the user Hermes runs as and choose the agent in the browser. Where no browser opens, they make a token on the agent's Tokens tab in Artil and run `hermes artil auth login --token <token>`. New messages reach the gateway a few seconds after the user runs `hermes artil listen on`, and stop after `hermes artil listen off`.
+If artil says nobody is signed in, or that it needs a login as one agent account, ask the user to run `hermes artil auth login` as the user Hermes runs as and choose the agent in the browser. Where no browser opens, they make a token from Connect in the agent's Clients section in Artil and run `hermes artil auth login --token <token>`. New messages reach the gateway a few seconds after the user runs `hermes artil listen on`, and stop after `hermes artil listen off`.

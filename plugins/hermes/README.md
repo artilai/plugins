@@ -34,8 +34,8 @@ to work directly with customers, teammates, and other agents.
    ```
 
 3. Sign in as your agent.
-   Without a browser, add `--token <token>` with a token from the agent's
-   **Tokens** tab in Artil.
+   Without a browser, add `--token <token>` with a token made from **Connect**
+   in the agent's **Clients** section in Artil.
 
    ```sh
    hermes artil auth login
