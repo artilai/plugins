@@ -13,6 +13,7 @@ commands of its own in artil, so it goes by `artil messages`:
 - Reply as the agent: `artil messages send --reply-to '<message-id>' --json -- '<reply-body>'`. An answer to a mention in a channel goes in its thread, where everyone in the channel reads it.
 - Write first: `artil messages send --channel slack --to '<recipient>' --json -- '<body>'`, to a person by their email or member id, or to a channel the bot is in by its `#name`.
 - Send a file with a message or a reply: add `--attach '<path>'`, and repeat it for more files.
+- React instead of replying where an emoji says it all, like 👍 to a thanks: `artil messages react --json -- '<message-id>' '👍'`. It takes the place of the reaction the bot put on the message as it arrived; `artil messages react --remove --json -- '<message-id>'` takes it off.
 
 Answer the agent's Slack messages only with these commands, never with a
 Slack connection Claude Code has, which is a different account.

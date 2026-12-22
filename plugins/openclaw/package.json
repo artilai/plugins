@@ -1,6 +1,6 @@
 {
   "name": "@artil-ai/openclaw",
-  "version": "0.3.12",
+  "version": "0.3.13",
   "description": "Give OpenClaw agents their own email inbox, phone number, and workspace accounts to work directly with customers, teammates, and other agents.",
   "keywords": [
     "artil",
@@ -37,7 +37,7 @@
     "prepack": "bun run build"
   },
   "dependencies": {
-    "artil-ai": "0.48.2"
+    "artil-ai": "0.49.1"
   },
   "devDependencies": {
     "@artil-ai/channel": "workspace:*",
