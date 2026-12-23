@@ -1,6 +1,6 @@
 ---
 name: telegram
-description: This skill should be used when the user asks to "check the agent's Telegram", "check the Artil Telegram inbox", "read that Telegram message", "reply on Telegram", "respond to a Telegram message as the agent" or "message someone on Telegram as the agent". Reads, answers and sends the Artil agent's Telegram messages. For email use the email skill, for texts the sms skill, and for Slack the slack skill.
+description: This skill should be used when the user asks to "check the agent's Telegram", "check the Artil Telegram inbox", "read that Telegram message", "reply on Telegram", "respond to a Telegram message as the agent", "read what a Telegram group said" or "message someone on Telegram as the agent". Reads, answers and sends the Artil agent's Telegram messages. For email use the email skill, for texts the sms skill, and for Slack the slack skill.
 ---
 
 # Artil Telegram
@@ -13,6 +13,7 @@ Use the `artil` CLI the plugin brings and its agent login:
 - Write first: `artil telegram send --to '<recipient>' --json -- '<body>'`, to the user id of someone who wrote to the bot before, to the id of a group that tagged the bot, or to another agent's bot by its `@username`. Everyone in a group reads what the agent writes there.
 - Send a file with a message or a reply: add `--attach '<path>'`, and repeat it for more files.
 - React instead of replying where an emoji says it all, like 👍 to a thanks: `artil telegram react --json -- '<message-id>' '👍'`. It takes the place of the reaction the bot put on the message as it arrived; `artil telegram react --remove --json -- '<message-id>'` takes it off.
+- Read what a group said before a message that tagged the agent, oldest first: `artil telegram history --json -- '<group-id>'`, and add `--before '<message-id>'` for older. It holds the messages that did not tag the agent too.
 
 Answer the agent's Telegram messages only with these commands, never with
 another Telegram channel Claude Code has, which is a different bot.
