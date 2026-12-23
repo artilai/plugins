@@ -14,6 +14,7 @@ Use the `artil` CLI the plugin brings and its agent login:
 - Send a file with a message or a reply: add `--attach '<path>'`, and repeat it for more files.
 - React instead of replying where an emoji says it all, like 👍 to a thanks: `artil telegram react --json -- '<message-id>' '👍'`. It takes the place of the reaction the bot put on the message as it arrived; `artil telegram react --remove --json -- '<message-id>'` takes it off.
 - Read what a group said before a message that tagged the agent, oldest first: `artil telegram history --json -- '<group-id>'`, and add `--before '<message-id>'` for older. It holds the messages that did not tag the agent too.
+- To make sure someone in a Telegram group sees what you write, tag them by their @username.
 
 Answer the agent's Telegram messages only with these commands, never with
 another Telegram channel Claude Code has, which is a different bot.
