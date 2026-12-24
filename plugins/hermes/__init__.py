@@ -1,4 +1,4 @@
-"""Artil for Hermes: notices about an agent account's new messages reach the gateway."""
+"""Artil for Hermes: notices about an agent's new messages reach the gateway."""
 
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ BUNDLED_ARTIL = PLUGIN / "node_modules" / "artil-ai"
 SKILL = PLUGIN / "skills" / "artil" / "SKILL.md"
 
 HINT = (
-    "Notices about new email, texts, Telegram and Slack messages to this Artil agent account, and "
+    "Notices about new email, texts, Telegram and Slack messages to this Artil agent, and "
     "messages its team sends to its Message URL, arrive here. A notice says who the sender is to "
     "you: on your team, on your list of senders, or not verified as either. Read each email, "
     "text, Telegram or Slack message with the artil command its notice names, and answer it with "
