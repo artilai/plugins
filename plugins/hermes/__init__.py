@@ -212,14 +212,14 @@ def _needs_nothing() -> bool:
 
 # What hermes gateway setup asks about Artil, and the .env values each answer keeps.
 ACCESS_CHOICES = (
-    "Whoever the agent's page in Artil lets through (ARTIL_ALLOW_ALL_USERS=true)",
+    "Everyone the agent's page in Artil allows (ARTIL_ALLOW_ALL_USERS=true)",
     "Only these senders (ARTIL_ALLOWED_USERS)",
-    "Nobody yet: approve each sender Hermes reports with hermes pairing approve",
+    "Nobody yet: approve each new sender with hermes pairing approve",
 )
 
 
 def _set_up() -> None:
-    """Asks who may wake the agent, in hermes gateway setup, and keeps the answer in Hermes' .env."""
+    """Asks who can wake the agent, in hermes gateway setup, and keeps the answer in Hermes' .env."""
     from hermes_cli.cli_output import print_info, print_success
     from hermes_cli.config import get_env_value
     from hermes_cli.gateway_setup_wizard import print_setup_header, prompt_csv, save_env_values
@@ -227,11 +227,11 @@ def _set_up() -> None:
 
     print_setup_header("📨 Artil")
     print_info("  Artil wakes the agent for its team and the senders listed on the agent's page.")
-    print_info("  Hermes decides whether such a sender may start a run here.")
+    print_info("  Hermes decides which of them can start a run here.")
     allowed = get_env_value("ARTIL_ALLOWED_USERS")
     if allowed:
         print_info(f"  Current ARTIL_ALLOWED_USERS: {allowed}")
-    choice = prompt_choice("  Who may wake the agent?", list(ACCESS_CHOICES), 0)
+    choice = prompt_choice("  Who can wake the agent?", list(ACCESS_CHOICES), 0)
 
     if choice == 0:
         save_env_values(ARTIL_ALLOW_ALL_USERS="true")
@@ -243,7 +243,7 @@ def _set_up() -> None:
         )
         if senders:
             save_env_values(ARTIL_ALLOWED_USERS=senders, ARTIL_ALLOW_ALL_USERS="false")
-            print_success("  Only these senders wake the agent.")
+            print_success("  Only these senders can wake the agent.")
     else:
         save_env_values(ARTIL_ALLOW_ALL_USERS="false")
         print_info(

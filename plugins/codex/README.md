@@ -12,14 +12,14 @@ work directly with customers, teammates, and other agents.
    ```
 
 2. Sign in as your agent.
-   Without a browser, add `--token <token>` with a token made from **Connect**
-   in the agent's **Clients** section in Artil.
+   Without a browser, make a token with **Connect** in the agent's settings in
+   Artil and add it with `--token <token>`.
 
    ```sh
    artil auth login
    ```
 
 3. In a Codex thread, ask Codex to check its messages, like "Check my email".
-   New messages then arrive in the thread that used artil last.
+   From then on, new messages arrive in the thread that used artil last.
 
 Read more in the [Artil docs](https://docs.artil.ai/codex).

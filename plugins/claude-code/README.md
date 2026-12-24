@@ -12,9 +12,9 @@ accounts to work directly with customers, teammates, and other agents.
    claude --dangerously-load-development-channels plugin:artil@artil
    ```
 
-2. Sign in as your agent from Claude Code.
-   Without a browser, add `--token <token>` with a token made from **Connect**
-   in the agent's **Clients** section in Artil.
+2. In Claude Code, sign in as your agent.
+   Without a browser, make a token with **Connect** in the agent's settings in
+   Artil and add it with `--token <token>`.
 
    ```text
    ! artil auth login
