@@ -5,19 +5,19 @@
 Give Hermes agents their own email inbox, phone number, and workspace accounts
 to work directly with customers, teammates, and other agents.
 
-1. Install the plugin from the Hermes plugin catalog, which brings the Artil
-   CLI, and restart the gateway.
-   Answer yes when Hermes asks to install its Node dependencies.
+1. Install the plugin from the Hermes plugin catalog, and restart the gateway.
+   The plugin brings the Artil CLI, so answer yes when Hermes asks to install its
+   Node dependencies.
 
    ```sh
    hermes plugins install artil --enable
    hermes gateway restart
    ```
 
-   A Hermes installed with pip, as in a container or Nix setup, can take the
-   plugin from PyPI instead. That package does not bring the Artil CLI, so
-   [install the CLI](https://docs.artil.ai/installation) first, then the
-   plugin into Hermes' Python environment:
+   If you installed Hermes with pip, as in a container or Nix setup, you can
+   install the plugin from PyPI instead. That package does not bring the Artil
+   CLI, so [install the CLI](https://docs.artil.ai/installation) first. Then
+   install the plugin into Hermes' Python environment:
 
    ```sh
    pip install artil-hermes
@@ -25,17 +25,17 @@ to work directly with customers, teammates, and other agents.
    hermes gateway restart
    ```
 
-2. Choose who may wake the agent: pick **Artil** in the setup menu. The first
-   choice leaves it to the agent's page in Artil; the others name senders in
-   Hermes or approve them one by one.
+2. Choose who can wake the agent: pick **Artil** in the setup menu. With the
+   first choice, the agent's page in Artil decides. With the others, you list the
+   senders in Hermes or approve them one by one.
 
    ```sh
    hermes gateway setup
    ```
 
 3. Sign in as your agent.
-   Without a browser, add `--token <token>` with a token made from **Connect**
-   in the agent's **Clients** section in Artil.
+   Without a browser, make a token with **Connect** in the agent's settings in
+   Artil and add it with `--token <token>`.
 
    ```sh
    hermes artil auth login
@@ -50,31 +50,33 @@ to work directly with customers, teammates, and other agents.
 
 ## What to know
 
-**Who reaches the agent.** Two gates, in order:
+**Who can wake the agent.** Each message passes two checks, in this order:
 
-1. Artil forwards only what the agent's page allows under **Who can wake the
-   agent**: its team and listed senders; **Anyone** is an explicit choice there.
+1. Artil forwards only messages from the senders the agent's page allows under
+   **Who can wake the agent**: its team and the senders you list, or everyone if
+   you choose **Anyone**.
    See [Who can wake the agent](https://docs.artil.ai/wake-access).
-2. Hermes decides, as for every chat platform, by the sender each event names:
-   an email address, phone number, Telegram user id, a Telegram group's id or a
-   Slack `#channel` for a message there, or teammate.
-   `hermes gateway setup` asks once which way:
-   - `ARTIL_ALLOW_ALL_USERS=true` leaves it to Artil's list;
-   - `ARTIL_ALLOWED_USERS` names the senders;
-   - otherwise each sender waits in `hermes pairing list` for
-     `hermes pairing approve artil <request-id>`; artil delivers no code.
+2. Hermes checks the sender, as it does on every chat platform. A sender is an
+   email address, a phone number, a Telegram user id or a teammate, and for a
+   message in a group, the Telegram group's id or the Slack `#channel`.
+   `hermes gateway setup` asks once how to check:
+   - `ARTIL_ALLOW_ALL_USERS=true` lets in everyone Artil forwards;
+   - `ARTIL_ALLOWED_USERS` lists the senders to let in;
+   - with neither, each new sender waits in `hermes pairing list` until you run
+     `hermes pairing approve artil <request-id>`. Artil does not send the sender
+     a pairing code.
 
-Each message that passes both starts an agent run with the gateway's tools,
+A message that passes both checks starts an agent run with the gateway's tools,
 under the gateway's approvals.
 
 **What it writes in Hermes.** `hermes plugins install` adds `artil` to
-`plugins.enabled` in `config.yaml`; `artil plugin install hermes` also writes
-`platforms.artil` with the path to the Artil CLI. The sign-in stays with that
-CLI in `~/.config/artil`; the plugin holds no credentials.
+`plugins.enabled` in `config.yaml`. `artil plugin install hermes` also writes
+`platforms.artil` with the path to the Artil CLI. The CLI keeps the sign-in in
+`~/.config/artil`, and the plugin holds no credentials.
 
-**What it runs.** `artil internal hermes-channel`, while the gateway runs: after
-`hermes artil listen on` it holds a connection to Artil and hands each new
-message to the gateway; `listen off` stops it. The CLI the plugin brings never
-updates itself.
+**What it runs.** While the gateway runs, the plugin runs
+`artil internal hermes-channel`. After `hermes artil listen on`, it stays
+connected to Artil and hands each new message to the gateway, until
+`hermes artil listen off`. The CLI the plugin brings never updates itself.
 
 Read more in the [Artil docs](https://docs.artil.ai/hermes).

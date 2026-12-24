@@ -16,25 +16,25 @@
     },
     "plugins/claude-code": {
       "name": "@artil-ai/claude-code",
-      "version": "0.5.17",
+      "version": "0.5.18",
       "dependencies": {
         "artil-ai": "0.51.3",
       },
     },
     "plugins/codex": {
       "name": "@artil-ai/codex",
-      "version": "0.1.25",
+      "version": "0.1.26",
     },
     "plugins/hermes": {
       "name": "@artil-ai/hermes",
-      "version": "0.4.13",
+      "version": "0.4.14",
       "dependencies": {
         "artil-ai": "0.51.3",
       },
     },
     "plugins/openclaw": {
       "name": "@artil-ai/openclaw",
-      "version": "0.3.16",
+      "version": "0.3.17",
       "dependencies": {
         "artil-ai": "0.51.3",
       },
@@ -48,7 +48,7 @@
     },
     "plugins/pi": {
       "name": "@artil-ai/pi",
-      "version": "0.4.16",
+      "version": "0.4.17",
       "dependencies": {
         "artil-ai": "0.51.3",
       },

@@ -353,7 +353,7 @@ def set_up_choosing(monkeypatch, choice: int, senders: str = "") -> dict[str, st
 
     context.entry["setup_fn"]()
 
-    assert asked == ["  Who may wake the agent?"]
+    assert asked == ["  Who can wake the agent?"]
     return saved
 
 

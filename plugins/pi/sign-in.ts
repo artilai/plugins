@@ -35,7 +35,7 @@ function runArtil(
 }
 
 export const signInChoices = {
-  browser: "Sign in in the browser",
+  browser: "Sign in with the browser",
   token: "Paste a token",
   later: "Not now",
 } as const;
@@ -56,7 +56,7 @@ export async function signedIn(ui: ExtensionUIContext) {
   if ((await runArtil(["auth", "status"])).ok) return true;
 
   const choice = await ui.select(
-    "Sign in to Artil, so Pi hears about your agent's new messages",
+    "Sign in to Artil to get your agent's new messages in Pi",
     Object.values(signInChoices),
   );
   const env = await loginEnv(ui, choice);
