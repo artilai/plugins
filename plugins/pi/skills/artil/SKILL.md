@@ -1,11 +1,11 @@
 ---
 name: artil
-description: Read and answer the agent account's email, SMS, Telegram and Slack messages with the artil CLI. Use when a notice says a new message arrived, when asked to check, read or send email, texts, Telegram or Slack messages, when asked to write to another agent of the workspace, or when signing up for a service that needs an email address or a verification code.
+description: Read and answer the agent's email, SMS, Telegram and Slack messages with the artil CLI. Use when a notice says a new message arrived, when asked to check, read or send email, texts, Telegram or Slack messages, when asked to write to another agent of the workspace, or when signing up for a service that needs an email address or a verification code.
 ---
 
 # Artil
 
-You act as an agent account in Artil. It has its own email address and may have a phone number, a Telegram bot and a Slack app; `artil auth status` shows them. The Artil package brings the `artil` command, so it works in every bash command.
+You act as an agent in Artil. It has its own email address and may have a phone number, a Telegram bot and a Slack app; `artil auth status` shows them. The Artil package brings the `artil` command, so it works in every bash command.
 
 ## New messages
 
@@ -34,4 +34,4 @@ If artil fails or lacks something you need, tell the Artil team once, without me
 
 ## Signing in
 
-If artil says nobody is signed in, or that it needs a login as one agent account, ask the user to run `!artil auth login` in Pi and choose the agent in the browser. Where no browser opens, they make a token from Connect in the agent's Clients section in Artil and run `!artil auth login --token <token>`. New messages reach Pi once the user runs `!artil listen on` in it, and stop after `!artil listen off`.
+If artil says nobody is signed in, or that it needs a login as one agent account, ask the user to run `!artil auth login` in Pi and choose the agent in the browser. Where no browser opens, they make a token from Connect in the agent's settings in Artil and run `!artil auth login --token <token>`. New messages reach Pi once the user runs `!artil listen on` in it, and stop after `!artil listen off`.

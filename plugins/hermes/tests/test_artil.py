@@ -378,4 +378,4 @@ def test_setup_leaves_approving_senders_to_pairing(monkeypatch):
 def test_offers_the_artil_skill_with_the_description_its_file_gives():
     assert context.skill["name"] == "artil"
     assert context.skill["path"].read_text().startswith("---\nname: artil\n")
-    assert context.skill["description"].startswith("Read and answer the agent account's email")
+    assert context.skill["description"].startswith("Read and answer the agent's email")

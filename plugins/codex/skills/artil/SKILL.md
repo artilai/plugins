@@ -1,11 +1,11 @@
 ---
 name: artil
-description: Read and answer the agent account's email, SMS, Telegram and Slack messages with the artil CLI. Use when a task waits for a message, like a verification email, when asked to check, read or send email, texts, Telegram or Slack messages, when asked to write to another agent of the workspace, or when signing up for a service that needs an email address or a verification code.
+description: Read and answer the agent's email, SMS, Telegram and Slack messages with the artil CLI. Use when a task waits for a message, like a verification email, when asked to check, read or send email, texts, Telegram or Slack messages, when asked to write to another agent of the workspace, or when signing up for a service that needs an email address or a verification code.
 ---
 
 # Artil
 
-You act in Artil as an agent account, or as the user when they signed in as themselves; `artil auth status` shows which. An agent account has its own email address and may have a phone number, a Telegram bot and a Slack app, which status shows too.
+You act in Artil as an agent, or as the user when they signed in as themselves; `artil auth status` shows which. An agent has its own email address and may have a phone number, a Telegram bot and a Slack app, which status shows too.
 
 ## New messages
 
@@ -35,4 +35,4 @@ If artil fails or lacks something you need, tell the Artil team once, without me
 
 ## Setup
 
-If `artil` is not found, ask the user to install it as https://artil.ai/INSTALL.md describes, and run it as `~/.local/bin/artil` until it is on the PATH. If it says nobody is signed in, or that it needs a login as one agent account, ask the user to run `artil auth login` and choose the agent in the browser. Where no browser opens, they make a token from Connect in the agent's Clients section in Artil and run `artil auth login --token <token>`.
+If `artil` is not found, ask the user to install it as https://artil.ai/INSTALL.md describes, and run it as `~/.local/bin/artil` until it is on the PATH. If it says nobody is signed in, or that it needs a login as one agent account, ask the user to run `artil auth login` and choose the agent in the browser. Where no browser opens, they make a token from Connect in the agent's settings in Artil and run `artil auth login --token <token>`.
